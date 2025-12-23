@@ -5,10 +5,6 @@ export default function AuthLayout() {
   return (
     <>
     <Outlet/>
-
-    <div className='footer'>
-      this is auth footer
-    </div>
     </>
   )
 }

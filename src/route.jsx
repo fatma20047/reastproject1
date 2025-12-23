@@ -1,41 +1,41 @@
 import { createBrowserRouter } from "react-router-dom";
-import MainLayout from "./layout/MainLayout";
+
+import AuthLayout from "./layout/AuthLayout.jsx";
+import MainLayout from "./layout/MainLayout.jsx";
+
 import Home from "./pages/home/Home";
 import Cart from "./pages/cart/Cart";
-import AuthLayout from "./layout/AuthLayout";
-import Login from "./pages/login/Login";
-import Register from "./pages/register/Register"
+import Login from "./pages/login/Contact.jsx";
+import Contact from "./pages/contact/Login.jsx";
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: <MainLayout />,
 
-    children: [
-      {
+    children: [{ 
         path: "home",
-        element: <Home />
+        element: <Home />,
       },
       {
-        path: "cart", 
-        element: <Cart />
-      }
-    ]
-  },
-  {
-    path: "/auth",
-    element: <AuthLayout />,
-    children: [
+        path: "cart",
+        element: <Cart />,
+      },
+    ]}
+
+    ,{
+    path:'/auth',
+    element:<AuthLayout/>,
+    children:[
       {
-        path: "login", 
-        element: <Login />
-      }, 
-      {
-        path:'register',
-        element:<Register/>
-      }
-    ]
-  }
+      path:'login',
+      element:<Login/>
+    },
+    {
+      path:'contact',
+      element:<Contact/>
+    }
+  ]}
 ]);
 
 export default router;
